@@ -1,12 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "Reflex",
-    "displayName": "My Activator",
-    "description": "Reflex Project created from Trigger Pane"
+    "type": "Warehouse",
+    "displayName": "StagingWarehouseForDataflows_20261116235429"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "033f6ac0-5a05-a43b-4ad6-400ee81dd614"
+    "logicalId": "655ea511-af21-a0e2-45e0-b9731401a187"
   }
 }

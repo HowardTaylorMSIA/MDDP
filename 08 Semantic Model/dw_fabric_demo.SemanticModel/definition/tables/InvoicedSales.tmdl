@@ -6,30 +6,37 @@ table InvoicedSales
 	/// Sum of extended price across all invoiced sales
 	measure 'Total Revenue' = SUM(InvoicedSales[ExtendedPrice])
 		formatString: $#,##0.00
+		lineageTag: 7d8c0362-0fd9-488e-9bcb-85b9399e0812
 
 	/// Sum of gross profit across all invoiced sales
 	measure 'Total Gross Profit' = SUM(InvoicedSales[GrossProfit])
 		formatString: $#,##0.00
+		lineageTag: 7f37e45f-7f1c-4829-b501-ca2d28a7d27e
 
 	/// Sum of tax amount across all invoiced sales
 	measure 'Total Tax' = SUM(InvoicedSales[TaxAmount])
 		formatString: $#,##0.00
+		lineageTag: 21d97bbf-b764-41d6-8f35-0e90dfbc3c9a
 
 	/// Sum of quantity across all invoiced sales
 	measure 'Total Quantity Invoiced' = SUM(InvoicedSales[Quantity])
 		formatString: #,##0
+		lineageTag: 7b758eef-6066-4b37-82a6-676f888dcd1d
 
 	/// Count of distinct invoices
 	measure 'Invoice Count' = DISTINCTCOUNT(InvoicedSales[InvoiceID])
 		formatString: #,##0
+		lineageTag: 45852315-e8a9-412f-beb0-a740b6f17595
 
 	/// Gross profit as a percentage of revenue
 	measure 'Gross Profit Margin %' = DIVIDE([Total Gross Profit], [Total Revenue], 0)
 		formatString: 0.00%
+		lineageTag: 8ba87d4c-d672-4810-9462-79603bdb30e0
 
 	/// Average revenue per distinct invoice
 	measure 'Average Revenue per Invoice' = DIVIDE([Total Revenue], [Invoice Count], 0)
 		formatString: $#,##0.00
+		lineageTag: af812fb4-8f82-428c-98fe-0f9ddf29b475
 
 	column InvoiceID
 		dataType: int64

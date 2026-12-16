@@ -6,14 +6,17 @@ table SalesOrders
 	/// Sum of extended price across all sales orders
 	measure 'Total Order Value' = SUM(SalesOrders[ExtendedPrice])
 		formatString: $#,##0.00
+		lineageTag: 29c4b432-dc69-40a9-b58b-2e52f7dc83df
 
 	/// Sum of quantity across all sales orders
 	measure 'Total Quantity Ordered' = SUM(SalesOrders[Quantity])
 		formatString: #,##0
+		lineageTag: b86a37ad-c23e-4603-96fc-dbaac4ed21bb
 
 	/// Count of distinct orders
 	measure 'Order Count' = DISTINCTCOUNT(SalesOrders[OrderID])
 		formatString: #,##0
+		lineageTag: 5b37e9a6-3117-4f6a-8953-4c5e370d015e
 
 	column OrderID
 		dataType: int64
